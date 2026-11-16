@@ -4,34 +4,70 @@
     ViewData["Title"] = "Cadastrar Produto";
 }
 
-<h2>Cadastrar Novo Produto</h2>
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
 
-<form asp-action="Create">
-    <div>
-        <label asp-for="Nome"></label><br />
-        <input asp-for="Nome" />
-        <span asp-validation-for="Nome" style="color:red"></span>
-    </div>
-    <br />
-    <div>
-        <label asp-for="Qtde"></label><br />
-        <input asp-for="Qtde" />
-        <span asp-validation-for="Qtde" style="color:red"></span>
-    </div>
-    <br />
-    <div>
-        <label asp-for="Valor"></label><br />
-        <input asp-for="Valor" />
-        <span asp-validation-for="Valor" style="color:red"></span>
-    </div>
-    <br />
-    <div>
-        <input type="submit" class="btn btn-primary" value="Salvar" />
-    </div>
-</form>
+            <!-- Cabeçalho -->
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h2 class="h3 fw-bold text-dark mb-1">Cadastrar Novo Produto</h2>
+                    <p class="text-muted small mb-0">Preencha os campos abaixo para adicionar um item ao sistema.</p>
+                </div>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                </a>
+            </div>
 
-<p>
-    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
-</p>
+            <!-- Card do Formulário -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
 
+                        <!-- Nome -->
+                        <div class="mb-3">
+                            <label asp-for="Nome" class="form-label fw-medium">Nome do Produto</label>
+                            <input asp-for="Nome" class="form-control" placeholder="Ex: Teclado Mecânico" />
+                            <span asp-validation-for="Nome" class="text-danger small"></span>
+                        </div>
 
+                        <!-- Grid de Quantidade e Valor -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Qtde" class="form-label fw-medium">Quantidade</label>
+                                <input asp-for="Qtde" class="form-control" type="number" min="0" placeholder="0" />
+                                <span asp-validation-for="Qtde" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Valor" class="form-label fw-medium">Valor</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input asp-for="Valor" class="form-control" placeholder="0,00" />
+                                </div>
+                                <span asp-validation-for="Valor" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25" />
+
+                        <!-- Ações do Formulário -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                            <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-check-lg"></i> Cadastrar Produto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

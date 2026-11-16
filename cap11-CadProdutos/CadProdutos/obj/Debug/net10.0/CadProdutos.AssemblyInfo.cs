@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CadProdutos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+538d997370a2a9cf1965e7e1efd9c774d95aac37")]
 [assembly: System.Reflection.AssemblyProductAttribute("CadProdutos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CadProdutos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
