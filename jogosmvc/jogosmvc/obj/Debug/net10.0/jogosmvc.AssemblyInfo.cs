@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("jogosmvc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3033ea26bbeb3f854af10239252cc6d5a4abcb4d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ddc5771cfa715965e7fbd0b192dd097471040144")]
 [assembly: System.Reflection.AssemblyProductAttribute("jogosmvc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("jogosmvc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

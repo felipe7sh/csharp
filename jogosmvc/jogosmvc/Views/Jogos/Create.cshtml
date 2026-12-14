@@ -1,0 +1,83 @@
+@model Jogo
+
+@{
+    ViewData["Title"] = "Cadastrar jogo";
+    var generos = new[] { "Ação", "Aventura", "RPG", "Terror", "Esporte", "Corrida", "Estratégia", "Simulação", "Luta", "Puzzle", "Outro" };
+}
+
+<div class="container py-4 game-form-page">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Biblioteca de jogos</span>
+            <h1>Cadastrar jogo</h1>
+            <p>Adicione os dados e a arte de capa do jogo</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar à biblioteca</a>
+    </div>
+
+    <div class="card game-form-card">
+        <div class="card-body p-4 p-lg-5">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row g-4">
+                    <div class="col-md-7">
+                        <label asp-for="nome" class="form-label">Nome do jogo</label>
+                        <input asp-for="nome" class="form-control" placeholder="Ex.: Red Dead Redemption 2" />
+                        <span asp-validation-for="nome" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-5">
+                        <label asp-for="plataforma" class="form-label">Plataforma</label>
+                        <select asp-for="plataforma" class="form-select">
+                            <option value="">Selecione</option>
+                            <option>PC</option>
+                            <option>PlayStation 5</option>
+                            <option>PlayStation 4</option>
+                            <option>Xbox Series X/S</option>
+                            <option>Xbox One</option>
+                            <option>Nintendo Switch</option>
+                            <option>Mobile</option>
+                            <option>Outra</option>
+                        </select>
+                        <span asp-validation-for="plataforma" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="genero" class="form-label">Gênero</label>
+                        <select asp-for="genero" class="form-select">
+                            <option value="">Selecione o gênero</option>
+                            @foreach (var genero in generos)
+                            {
+                                <option value="@genero">@genero</option>
+                            }
+                        </select>
+                        <span asp-validation-for="genero" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="tamanhoGb" class="form-label">Tamanho do jogo (GB)</label>
+                        <input asp-for="tamanhoGb" class="form-control" type="number" min="0.01" max="10000" step="0.01" placeholder="Ex.: 75.5" />
+                        <span asp-validation-for="tamanhoGb" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-section-title">Capa do jogo</div>
+                        <label asp-for="imagemUrl" class="form-label">Link da imagem</label>
+                        <input asp-for="imagemUrl" class="form-control" type="url" placeholder="https://exemplo.com/capa.jpg" />
+                        <span asp-validation-for="imagemUrl" class="text-danger small"></span>
+                        <div class="form-text">Ou selecione um arquivo JPG, PNG ou WEBP</div>
+                        <input asp-for="ImagemArquivo" class="form-control mt-2" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                    </div>
+                </div>
+
+                <div class="form-actions mt-5">
+                    <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-primary px-4">Cadastrar jogo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
