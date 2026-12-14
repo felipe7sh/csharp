@@ -1,0 +1,37 @@
+@model Jogo
+
+@{
+    ViewData["Title"] = "Excluir jogo";
+}
+
+<div class="container py-4 game-detail-page">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Biblioteca de jogos</span>
+            <h1>Excluir jogo</h1>
+            <p>Confirme a exclusão deste cadastro</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar à biblioteca</a>
+    </div>
+
+    <div class="card delete-card">
+        <div class="card-body p-4">
+            <p class="delete-warning">Esta ação não poderá ser desfeita. Deseja realmente excluir este jogo?</p>
+            <div class="delete-summary">
+                @if (!string.IsNullOrWhiteSpace(Model.imagemUrl))
+                {
+                    <img src="@Model.imagemUrl" alt="Capa de @Model.nome" />
+                }
+                <div>
+                    <h2>@Model.nome</h2>
+                    <p>@Model.plataforma · @Model.genero · @Model.tamanhoGb.ToString("0.##") GB</p>
+                </div>
+            </div>
+            <form asp-action="Delete" class="form-actions mt-4">
+                <input type="hidden" asp-for="id" />
+                <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Excluir jogo</button>
+            </form>
+        </div>
+    </div>
+</div>
